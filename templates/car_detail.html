@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+  .car-detail-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .car-detail-container h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .car-detail-container p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #444;
+  }
+
+  .car-detail-container img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .action-buttons {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .action-buttons a {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: all 0.3s;
+  }
+
+  .edit-btn {
+    background: #2575fc;
+    color: #fff;
+  }
+
+  .edit-btn:hover {
+    background: #1253c2;
+    box-shadow: 0 5px 12px rgba(37,117,252,0.3);
+    transform: translateY(-2px);
+  }
+
+  .delete-btn {
+    background: #e63946;
+    color: #fff;
+  }
+
+  .delete-btn:hover {
+    background: #c1121f;
+    box-shadow: 0 5px 12px rgba(230,57,70,0.3);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="car-detail-container">
+  <h2>{{ car.brand }} {{ car.name }}</h2>
+  <p><strong>Category:</strong> {{ car.category }}</p>
+  <p><strong>Model Year:</strong> {{ car.model_year }}</p>
+  <p><strong>Price per day:</strong> {{ car.price_per_day }}</p>
+  <p><strong>Status:</strong> {% if car.available %} ✅ Available {% else %} ❌ Not Available {% endif %}</p>
+
+  {% if car.image %}
+    <img src="{{ car.image.url }}" alt="{{ car.brand }} {{ car.name }}">
+  {% endif %}
+
+  {% if user.role == 'admin' or user.role == 'staff' %}
+    <div class="action-buttons">
+      <a href="{% url 'edit_car' car.id %}" class="edit-btn">✏️ Edit</a>
+      <a href="{% url 'delete_car' car.id %}" class="delete-btn">🗑️ Delete</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock content %}

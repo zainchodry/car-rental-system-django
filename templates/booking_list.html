@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+  .bookings-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .bookings-container h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .bookings-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bookings-list li {
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .bookings-list li:hover {
+    background: #e9f0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 117, 252, 0.15);
+  }
+
+  .booking-info {
+    font-weight: 500;
+    color: #444;
+    flex: 1;
+  }
+
+  .cancel-btn {
+    background: #e63946;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .cancel-btn:hover {
+    background: #c1121f;
+    box-shadow: 0 5px 12px rgba(230,57,70,0.3);
+    transform: translateY(-2px);
+  }
+
+  .empty-message {
+    text-align: center;
+    color: #666;
+    font-weight: 500;
+    margin-top: 20px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="bookings-container">
+  <h2>My Bookings</h2>
+  <ul class="bookings-list">
+    {% for booking in bookings %}
+      <li>
+        <div class="booking-info">
+          {{ booking.car }} | {{ booking.start_date }} - {{ booking.end_date }} | 
+          <strong>Status:</strong> {{ booking.status }} | 
+          <strong>Total:</strong> ${{ booking.total_price }}
+        </div>
+        {% if booking.status == "confirmed" %}
+          <a href="{% url 'cancel_booking' booking.id %}" class="cancel-btn">Cancel</a>
+        {% endif %}
+      </li>
+    {% empty %}
+      <p class="empty-message">No bookings found.</p>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  
+  .add-car-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 35px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .add-car-container h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .form-group label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #444;
+    display: block;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 100%;
+    transition: all 0.3s;
+    margin-bottom: 15px;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 8px rgba(37, 117, 252, 0.2);
+    outline: none;
+  }
+
+  button[type="submit"] {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    transition: all 0.3s;
+  }
+
+  button[type="submit"]:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="add-car-container">
+  <h2>Add New Car</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for fm in form %}
+      <div class="form-group">
+        {{ fm.label_tag }}
+        {{ fm }}
+        <small class="text-danger">{{ fm.errors|striptags }}</small>
+      </div>
+    {% endfor %}
+    <button type="submit">Save Car</button>
+  </form>
+</div>
+
+{% endblock content %}

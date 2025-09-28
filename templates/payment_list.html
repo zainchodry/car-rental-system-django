@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+
+  .payments-container {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .payments-container h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  .payments-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .payments-list li {
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 500;
+    color: #444;
+  }
+
+  .payments-list li:hover {
+    background: #e9f0ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 117, 252, 0.15);
+  }
+
+  .status-paid {
+    color: #2d6a4f;
+    font-weight: 600;
+  }
+
+  .status-pending {
+    color: #e09f3e;
+    font-weight: 600;
+  }
+
+  .status-failed {
+    color: #e63946;
+    font-weight: 600;
+  }
+
+  .empty-message {
+    text-align: center;
+    color: #666;
+    font-weight: 500;
+    margin-top: 20px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="payments-container">
+  <h2>Payments</h2>
+  <ul class="payments-list">
+    {% for payment in payments %}
+      <li>
+        <span>Booking <strong>#{{ payment.booking.id }}</strong></span>
+        <span>${{ payment.amount }}</span>
+        <span class="{% if payment.status == 'paid' %}status-paid{% elif payment.status == 'pending' %}status-pending{% else %}status-failed{% endif %}">
+          {{ payment.status|title }}
+        </span>
+        <span>{{ payment.payment_date }}</span>
+      </li>
+    {% empty %}
+      <p class="empty-message">No payments found.</p>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock content %}
